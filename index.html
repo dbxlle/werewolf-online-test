@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Werewolf Online (Demo)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-dark">
+  <div id="app">
+    <div id="lobby" class="panel">
+      <h1>Werewolf Online</h1>
+      <div class="row">
+        <input id="roomInput" placeholder="Room ID">
+        <input id="nameInput" placeholder="Your name">
+      </div>
+      <div class="row">
+        <button id="createBtn">Create Room</button>
+        <button id="joinBtn">Join Room</button>
+        <button id="openAdmin">Admin</button>
+      </div>
+    </div>
+
+    <div id="game" class="panel hidden">
+      <div class="topbar">
+        <div>
+          Room: <span id="roomIdDisplay"></span>
+        </div>
+        <div>
+          Phase: <span id="phaseDisplay"></span>
+        </div>
+        <div>
+          Theme:
+          <select id="themeSelect">
+            <option value="theme-dark">Dark</option>
+            <option value="theme-light">Light</option>
+            <option value="theme-min">Minimal</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="main">
+        <div class="left">
+          <div class="panel small">
+            <h3>Players</h3>
+            <ul id="playersList" class="playersGrid"></ul>
+            <button id="startGameBtn">Start Game</button>
+            <button id="startVoteBtn">Start Voting</button>
+          </div>
+
+          <div class="panel small">
+            <h3>Your Info</h3>
+            <div id="roleDisplay">Role: -</div>
+            <div id="aliveDisplay">Alive: -</div>
+            <div id="actionArea"></div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="panel chat">
+            <div class="chatHeader">
+              <button class="chatTab" data-channel="day">Day Chat</button>
+              <button class="chatTab" data-channel="wolf">Wolf Chat</button>
+            </div>
+            <div id="chatWindow" class="chatWindow"></div>
+            <div class="chatInput">
+              <input id="chatText" placeholder="Type message...">
+              <button id="sendChat">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

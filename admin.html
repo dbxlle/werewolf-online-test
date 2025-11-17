@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin - Werewolf Roles</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:Arial;padding:16px}
+    textarea{width:100%;height:260px}
+    input,button{padding:8px;margin:4px}
+  </style>
+</head>
+<body>
+  <h2>Admin Panel - Roles Editor</h2>
+  <div>
+    Room: <input id="room" value="room1" />
+    <button id="load">Load</button>
+  </div>
+
+  <p>Role templates (JSON). Example structure (id, name, phase, order, ability):</p>
+  <textarea id="rolesJson"></textarea>
+  <div>
+    <button id="save">Save Roles to Room</button>
+    <button id="pushAll">Push to All (not implemented)</button>
+  </div>
+
+  <script>
+    async function getRoles(room) {
+      const res = await fetch('/room/'+encodeURIComponent(room)+'/config');
+      return await res.json();
+    }
+    const roomInput = document.getElementById('room');
+    const rolesJson = document.getElementById('rolesJson');
+    document.getElementById('load').onclick = async () => {
+      const r = roomInput.value || 'room1';
+      const data = await getRoles(r);
+      rolesJson.value = JSON.stringify(data.roleTemplates, null, 2);
+    };
+    document.getElementById('save').onclick = async () => {
+      const r = roomInput.value || 'room1';
+      try {
+        const parsed = JSON.parse(rolesJson.value);
+        const res = await fetch('/room/'+encodeURIComponent(r)+'/roles', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ roleTemplates: parsed })
+        });
+        if (res.ok) alert('Saved');
+        else alert('Failed');
+      } catch(e) {
+        alert('Invalid JSON');
+      }
+    };
+    // auto load
+    document.getElementById('load').click();
+  </script>
+</body>
+</html>

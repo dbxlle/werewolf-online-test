@@ -1,0 +1,39 @@
+/* style.css */
+/* three themes: theme-dark, theme-light, theme-min */
+
+:root{
+  --bg:#0f1724; --panel:#111827; --text:#e6eef8; --muted:#9aa8bd; --accent:#7c3aed;
+}
+body.theme-dark { background: var(--bg); color:var(--text); font-family:Inter,Arial,Helvetica,sans-serif; }
+body.theme-light { --bg:#f6f9fc; --panel:#fff; --text:#0b1220; --muted:#4b5563; --accent:#2563eb; background:var(--bg); color:var(--text); }
+body.theme-min { --bg:#ffffff; --panel:#ffffff; --text:#111827; --muted:#6b7280; --accent:#0ea5a4; background:var(--bg); color:var(--text); font-family: "Helvetica Neue", Arial; }
+
+.panel { background: var(--panel); padding:12px; border-radius:8px; box-shadow:0 6px 18px rgba(2,6,23,.6); margin:10px; }
+.hidden { display:none; }
+
+#app { max-width:1000px; margin:20px auto; padding:10px; }
+.row { display:flex; gap:8px; margin-bottom:8px; }
+input { padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.06); min-width:120px; }
+button { padding:8px 12px; border-radius:6px; border:none; cursor:pointer; background:var(--accent); color:white; }
+
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.main { display:flex; gap:12px; }
+.left { width:45%; }
+.right { width:55%; }
+
+.playersGrid { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.playerCard { width:120px; background:rgba(255,255,255,0.03); padding:8px; border-radius:8px; text-align:center; position:relative; cursor:pointer; }
+.playerCard .avatar { width:48px; height:48px; border-radius:50%; line-height:48px; margin:6px auto; background:rgba(255,255,255,0.06); font-weight:700; }
+.playerCard .pname { font-size:14px; margin-top:4px; }
+.voteBadge { position:absolute; top:6px; right:8px; background:var(--accent); color:white; padding:4px 8px; border-radius:12px; font-size:12px; }
+.status { font-size:12px; color:var(--muted); margin-top:6px; }
+
+.chat { display:flex; flex-direction:column; height:420px; }
+.chatHeader { display:flex; gap:6px; margin-bottom:8px; }
+.chatWindow { flex:1; background:rgba(0,0,0,0.06); padding:8px; overflow:auto; border-radius:6px; }
+.chatMsg { margin:6px 0; }
+.chatSystem { margin:6px 0; color:var(--muted); font-style:italic; }
+.chatInput { display:flex; gap:6px; margin-top:8px; }
+.small { padding:8px; }
+
+.hint { font-size:13px; color:var(--muted); margin-top:6px; }
